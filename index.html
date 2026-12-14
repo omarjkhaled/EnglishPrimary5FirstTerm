@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E8590C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English Quest 5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>English Quest — Primary 5</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FFF8EE;font-family:'Baloo 2','Trebuchet MS',system-ui,sans-serif;color:#2B1B0E;min-height:100vh}
+button{font-family:inherit;cursor:pointer;color:#2B1B0E}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:#fff;border-bottom:2px solid #F3E3CC;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font-size:26px;font-weight:800}
+.logo{width:42px;height:42px;border-radius:12px;background:#E8590C;color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;line-height:1}
+.muted{color:#7A6650;font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:32px}
+h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.05;font-weight:800}
+.sub{margin:6px 0 0;font-size:19px;color:#7A6650;font-weight:600}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px;margin:28px 0}
+.card{border:2px solid #F3E3CC;background:#fff;border-radius:24px;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(120,70,20,.14)}
+.band{height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;color:#fff}
+.band .sym{font-size:44px;line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.band .t{background:rgba(255,255,255,.25);border-radius:99px;padding:4px 12px;font-weight:800;font-size:15px}
+.cbody{padding:16px 20px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.ctitle{font-size:22px;font-weight:800;line-height:1.15}
+.cdesc{font-size:15px;color:#7A6650;font-weight:600;line-height:1.3}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.pill{border:2px solid #F3E3CC;background:#fff;border-radius:99px;padding:8px 18px;font-size:18px;font-weight:800}
+.dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.dot{width:14px;height:14px;border-radius:50%;background:#F3E3CC}
+.dot.done{background:#2F9E44}.dot.cur{background:#E8590C;transform:scale(1.25)}
+.score{font-size:22px;font-weight:800;background:#FFF0C2;border-radius:99px;padding:6px 16px;white-space:nowrap}
+.qcard{background:#fff;border:2px solid #F3E3CC;border-radius:28px;padding:28px 32px;display:flex;flex-direction:column;gap:18px}
+.tag{align-self:flex-start;border-radius:99px;padding:3px 14px;font-weight:800;font-size:15px;color:#fff}
+.qrow{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.qt{font-size:25px;font-weight:700;line-height:1.3;margin:0}
+.say{flex:none;border:2px solid #F3E3CC;background:#FFF8EE;border-radius:99px;font-size:18px;font-weight:800;padding:8px 16px;min-height:44px;white-space:nowrap}
+.say:hover{border-color:#E8590C}
+.big{font-size:clamp(26px,5vw,44px);font-weight:800;text-align:center;background:#FFF8EE;border-radius:20px;padding:18px 14px;line-height:1.3;word-break:break-word}
+.big.sent{font-size:clamp(22px,3.6vw,32px);font-weight:700}
+.big.pass{font-size:clamp(16px,2.4vw,20px);font-weight:600;text-align:left;line-height:1.5;padding:16px 20px}
+.big .blank{display:inline-block;min-width:90px;border-bottom:4px solid #E8590C;margin:0 4px}
+.big .hl{color:#E03131;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.big .emo{display:block;font-size:64px;line-height:1.1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.wide{grid-template-columns:1fr}
+.opt{min-height:72px;border:3px solid #F3E3CC;background:#fff;border-radius:18px;font-size:25px;font-weight:800;padding:8px 12px;transition:transform .1s;line-height:1.2}
+.opts.wide .opt{font-size:20px;text-align:left;padding:12px 20px;font-weight:700}
+.opt:hover:not(:disabled){border-color:#E8590C;transform:translateY(-2px)}
+.opt.right{background:#DDF7EC;border-color:#2F9E44}
+.opt.wrong{background:#FFE4E4;border-color:#E03131;animation:shake .35s}
+.opt:disabled{cursor:default}
+.feedback{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.msg{font-size:25px;font-weight:800}
+.msg.ok{color:#2B8A3E}.msg.no{color:#C92A2A}
+.hint{background:#FFF8E1;border:2px dashed #F2C14E;border-radius:16px;padding:12px 16px;font-size:18px;font-weight:600;line-height:1.4;margin-bottom:10px}
+.hint b{font-weight:800}
+.go{border:0;background:#E8590C;color:#fff;border-radius:99px;font-size:22px;font-weight:800;padding:12px 34px;min-height:56px}
+.go:hover{background:#D9480F}
+.end{text-align:center;padding:40px 0}
+.end h1{font-size:54px}
+.stars{font-size:64px;letter-spacing:6px;margin:14px 0}
+.endbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.ghost{border:2px solid #F3E3CC;background:#fff;border-radius:99px;font-size:22px;font-weight:800;padding:12px 30px;min-height:56px}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;background:#3B2A1A;color:#fff;border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.35;z-index:10}
+.toast button{margin-left:8px;border:0;border-radius:99px;background:#FFD43B;font-weight:800;padding:6px 16px;min-height:36px}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .3s ease-out}
+@media (max-width:720px){
+ header{height:56px;padding:0 16px} .brand b{font-size:20px} .logo{width:34px;height:34px;font-size:20px;border-radius:10px} header>.muted{font-size:13px}
+ main{padding:14px 14px 24px} h1{font-size:28px} .sub{font-size:15px}
+ .units{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+ .band{height:62px;padding:0 12px} .band .sym{font-size:30px} .band .t{font-size:12px;padding:3px 8px}
+ .cbody{padding:10px 12px 12px} .ctitle{font-size:17px} .cdesc{font-size:12.5px}
+ .top{margin-bottom:12px;gap:8px} .pill{padding:6px 12px;font-size:15px} .dots{gap:4px} .dot{width:10px;height:10px} .score{font-size:17px;padding:4px 12px}
+ .qcard{padding:18px 16px;gap:14px;border-radius:22px} .qt{font-size:19px} .big{padding:14px 8px;border-radius:16px} .big .emo{font-size:52px}
+ .say{font-size:15px;padding:6px 12px;min-height:40px}
+ .opts{gap:10px} .opt{min-height:60px;font-size:20px;border-radius:14px}
+ .opts.wide .opt{font-size:17px;padding:10px 14px}
+ .opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .msg{font-size:21px} .hint{font-size:16px;padding:10px 12px} .go{font-size:19px;padding:10px 24px;min-height:50px}
+ .end h1{font-size:38px} .stars{font-size:50px}
+}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">E</div><b>English Quest</b></div>
+  <div class="muted">Primary 5 · First Term</div>
+</header>
+<main id="app"></main>
+<script>
+// ---------- helpers ----------
+function R(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function one(a){return a[R(0,a.length-1)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=R(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function third(b){if(b==='have')return 'has';if(b==='go')return 'goes';if(/[^aeiou]y$/.test(b))return b.slice(0,-1)+'ies';if(/(s|x|ch|sh|o)$/.test(b))return b+'es';return b+'s'}
+function MC(t,big,ans,wrongs,hint,why,extra){
+  var seen={},o=[ans];seen[ans]=1;
+  shuffle(wrongs).forEach(function(w){if(w!==undefined&&w!==null&&w!==''&&!seen[w]&&o.length<4){seen[w]=1;o.push(w)}});
+  var q={t:t,big:big,a:ans,opts:shuffle(o),hint:hint,why:why||''};
+  if(extra)for(var k in extra)q[k]=extra[k];
+  return q;
+}
+function related(a,b){a=a.toLowerCase();b=b.toLowerCase();return a===b||a.indexOf(b)>=0||b.indexOf(a)>=0}
+function blank(s){return s.replace('___','<span class="blank"></span>')}
+function fill(s,w){return s.replace('___',w)}
+
+// ---------- vocabulary banks: [word, meaning, sentence with ___ , noCloze] ----------
+var V1=[
+['crocodile','a large reptile with sharp teeth that lives in rivers like the Nile','The ___ lay still in the river and waited for its food.'],
+['hunt','to chase and catch animals for food','Lions ___ in the evening when it is cooler.'],
+['water weeds','plants that grow in the water','Small fish hide among the ___ in the river.'],
+['insects','small animals with six legs, like ants and bees','Ants, bees and other ___ are everywhere in the garden.'],
+['trunk','the main, thick part of a tree','Tom climbed the ___ of the apple tree with his friends.'],
+['branch','a part that grows out from a tree’s trunk, where leaves grow','A little bird built its nest on a ___ of the tree.'],
+['shade','a dark area made when something blocks the sunlight','We sat in the ___ of the tree to stay cool.'],
+['care for','to show interest and kindness toward someone or something','We must ___ our pets by giving them food and water.'],
+['selfish','only thinking about yourself and not about other people','Tom was ___ because he never thought about the tree’s needs.'],
+['recipe','a set of steps for making food','My mother follows a ___ to cook koshari.'],
+['flyer','a short printed paper that gives information or advertises something','The restaurant gave out a colourful ___ with its menu.'],
+['ingredients','the items you use to make a dish','Rice, lentils and onions are the ___ of koshari.'],
+['koshari','a tasty Egyptian meal made with rice, pasta, lentils and sauce','Many Egyptians love ___, a dish with rice, pasta and lentils.'],
+['basbousa','a sweet Egyptian dessert made from semolina and syrup','After dinner, we ate ___, a sweet dessert.'],
+['chickpeas','small round beige legumes used in many dishes','Hummus is made from ___.'],
+['menu','a list of the food and drinks you can choose at a restaurant','The waiter gave us the ___ so we could choose our meals.']
+];
+var V2=[
+['fit','healthy and strong because you exercise','Ali plays sports every day, so he is very ___.'],
+['mental health','how you feel and think','Sleeping well and talking to friends are good for your ___.'],
+['stressed','feeling worried and unable to relax','Salma felt ___ before the big exam.'],
+['lungs','organs in your chest that help you breathe','We breathe air in and out through our ___.'],
+['muscles','parts of your body that help you move','Lifting things makes your arm ___ stronger.'],
+['organ','a part of the body that does an important job','The heart is an important ___ in your body.'],
+['blood','the red liquid that moves around your body','When you cut your finger, red ___ comes out.'],
+['blood vessels','tubes that carry blood around the body','Blood moves through your ___ to every part of your body.'],
+['fist','a hand with the fingers closed tightly','Your heart is about the size of your ___.'],
+['oxygen','a gas in the air that we need to breathe','Your lungs take ___ from the air.'],
+['nutrients','useful things in food that help your body grow','Healthy food gives your body the ___ it needs to grow.'],
+['heart','the organ that pumps blood around the body','Your ___ beats faster when you run.']
+];
+var V3=[
+['storm','very bad weather with strong wind and heavy rain','The ___ broke tree branches and the rain did not stop all night.'],
+['flood','a large amount of water covering dry land','After days of heavy rain, a ___ covered the streets.'],
+['drought','a long time without rain','There was a ___ and the farmers’ crops had no water.'],
+['wildfire','a fire that spreads quickly in a forest','Firefighters worked hard to stop the ___ in the forest.'],
+['heat wave','a period of extremely hot weather','During the ___, it was too hot to play outside.'],
+['sandstorm','a strong wind that carries sand through the air','We closed the windows when the ___ filled the sky with sand.'],
+['thunderstorm','a storm with lightning and thunder','We heard loud thunder and saw lightning during the ___.'],
+['khamsin','a hot, dry and dusty wind in Egypt','In spring, a hot, dusty ___ wind sometimes blows across Egypt.'],
+['safely','without being in danger','The children crossed the road ___ with their teacher.'],
+['peaceful','calm and quiet','The pond was ___ and the frogs slept happily.'],
+['leaped','jumped high or far in one movement','The frog ___ onto a big green leaf.'],
+['pond','a small area of water, smaller than a lake','The frogs lived in the ___ near the farm.'],
+['well','a deep hole dug in the ground to find water','The villagers pulled water up from the ___.'],
+['flies','small insects with thin wings','The ___ were buzzing around our lunch.',1]
+];
+var V4=[
+['restaurant','a place where people go to eat meals','We ate fish and rice at a ___ last night.'],
+['coffee shop','a place to relax and drink coffee','Dad drinks coffee and reads the newspaper at the ___.'],
+['bakery','a place where bread and cakes are made','We bought fresh bread from the ___.'],
+['supermarket','a large shop where people buy groceries','Mum bought milk, rice and fruit at the ___.'],
+['club','a place where people play sports and meet friends','My brother plays football at the sports ___.'],
+['theme park','a place with rides and games for fun','We rode the roller coaster at the ___.'],
+['field','a large area of open land for crops or sports','The farmer grows wheat in a big ___.'],
+['cottage','a small house in the countryside','Grandma lives in a small ___ with a pretty garden.'],
+['community center','a place where local people meet for activities','We joined a painting class at the ___.'],
+['barn','a farm building for animals and tools','The cows sleep in the ___ at night.'],
+['main square','the central open place in a town where people meet','Everyone met in the ___ for the town festival.'],
+['village','a small group of houses in the countryside','Everyone knows each other in our small ___.']
+];
+var V5=[
+['sunlight','light from the sun','Plants need water and ___ to grow.'],
+['soil','the top layer of earth where plants grow','Farmers plant seeds in the ___.'],
+['fossil fuel','a fuel like coal or oil made from ancient remains','Oil and coal are types of ___.'],
+['minerals','natural substances found in the earth','Gold, iron and copper are ___ found under the ground.'],
+['wind','moving air that can be used for energy','Windmills use the ___ to make power.'],
+['natural resources','useful things from nature that people use','Water, soil and sunlight are ___.'],
+['cotton','a soft fibre used to make cloth','Egyptian farmers grow ___ that is used to make clothes.'],
+['electricity','power used to run machines and lights','We need ___ to turn on the lights and the fridge.'],
+['fertile','good for growing plants','The land near the Nile is ___ and gives good crops.'],
+['cargo','goods carried by a ship, plane or truck','The ship carried heavy ___ across the sea.'],
+['digger','a machine that digs holes in the ground','A big yellow ___ dug a hole for the new building.'],
+['give up','to stop trying','Do not ___! Keep trying and you will succeed.'],
+['cheerfully','in a happy way','She sang ___ as she walked to school.'],
+['path','a narrow way for walking','We walked along a narrow ___ through the field.'],
+['thick','wide from one side to the other, not thin','The walls of the old house are very ___.'],
+['load','something heavy that is carried','The donkey carried a heavy ___ of wood.']
+];
+var V6=[
+['canoe','a small, narrow boat moved with paddles','Billie paddled her ___ along the water.'],
+['alligator','a large reptile with a long tail and strong jaws','An ___ swam slowly through the swamp.'],
+['owl','a bird that hunts at night and goes “hoot”','An ___ sat in the tree in the dark.'],
+['shell','the hard cover on a turtle’s back','The turtle hid inside its ___ when danger came.'],
+['scientist','a person who studies nature and how things work','Billie dreamed of becoming a ___.'],
+['splash','to make water fly up noisily','Children love to ___ in puddles.'],
+['swamp','a wet, muddy area with lots of water, trees and plants','The ___ was full of strange sounds at night.'],
+['Everglades','a huge wet nature area in Florida','Billie went into the ___ National Park alone.'],
+['native','belonging to the first people who lived in a place','Billie was a ___ American girl.'],
+['tribe','a group of people who share a language, culture and history','Billie’s ___ lived in Florida.'],
+['elders','older people who are wise and respected','The ___ of the tribe were disappointed.'],
+['shelter','a safe place that protects you from bad weather or danger','Billie had no food and no ___ in the swamp.'],
+['survive','to stay alive, especially in a dangerous place','Billie learned how to ___ in the wild.'],
+['attack','to try to hurt someone','Birds warn each other when an animal comes to ___.'],
+['struggle','to have a hard time doing something','At first, Billie had to ___ every day to find food.'],
+['wisdom','using what you know to make good choices','The elders shared their ___ with the young.'],
+['disappointed','sad because something did not happen as you hoped','The elders were ___ when Billie did not believe them.'],
+['hoot','the sound an owl makes','We heard the ___ of an owl in the night.'],
+['pack','to put things together to take with you','Do not forget to ___ your bag before the trip.']
+];
+function vocabGens(V){
+  function others(e,filterFn){return V.filter(function(x){return !related(x[0],e[0])&&(!filterFn||filterFn(x))})}
+  return [
+  function meaning(){
+    var e=one(V),w=shuffle(others(e)).slice(0,3).map(function(x){return x[1]});
+    return MC('What does this word mean?','<span>'+e[0]+'</span>',e[1],w,'Think about it in a sentence: “'+fill(e[2],e[0])+'”',
+      '<b>'+e[0]+'</b> means: '+e[1]+'.',{say:e[0],sayLabel:'🔊 Hear it'});
+  },
+  function wordFor(){
+    var e=one(V),w=shuffle(others(e)).slice(0,3).map(function(x){return x[0]});
+    return MC('Which word matches the meaning?','<span class="sentbox">'+e[1]+'</span>',e[0],w,'The word starts with “'+e[0].charAt(0).toLowerCase()+'” and has '+e[0].replace(/ /g,'').length+' letters.',
+      'The answer is <b>'+e[0]+'</b>.',{bigCls:'sent',full:e[0]});
+  },
+  function cloze(){
+    var pool=V.filter(function(x){return !x[3]}),e=one(pool),w=shuffle(others(e)).slice(0,3).map(function(x){return x[0]});
+    return MC('Choose the word that fits the sentence.',blank(e[2]),e[0],w,'Read the whole sentence and think about its meaning. The word starts with “'+e[0].charAt(0).toLowerCase()+'”.',
+      '<b>'+e[0]+'</b> means '+e[1]+'.',{bigCls:'sent',full:fill(e[2],e[0])});
+  }];
+}
+// ---------- reading passages ----------
+function readQ(p){
+  var x=one(p.qs);
+  return MC(x.q,p.text,x.a,x.w,x.hint,x.why,{bigCls:'pass',wide:1,say:p.say||p.text.replace(/<[^>]+>/g,''),sayLabel:'🔊 Listen'});
+}
+var P_TREE={text:'Once upon a time, there was a boy named Tom who loved a big, strong apple tree in his garden. Tom used the tree for everything. He ate its delicious apples, rested in its shade and climbed its trunk with his friends. But Tom never thought about the tree’s feelings or needs. He rarely gave it food or water. Years later, Tom came back home. The tree looked sad and its branches were weak. Tom realized that he had been selfish. He started to care for the tree, and slowly it became better.',
+qs:[
+{q:'What is the moral of the story?',a:'We should care for those who help us.',w:['We should ignore people who help us.','Trees do not need water.','Apples are the best food.'],hint:'The moral is the lesson of the story. What did Tom learn?',why:'Tom learned to give back to the one who helped him.'},
+{q:'Why did the tree look sad when Tom came back?',a:'Tom had not cared for it.',w:['It had too many apples.','It was too tall.','Tom had cut its branches.'],hint:'Look at what Tom “rarely” did.',why:'Tom rarely gave the tree food or water.'},
+{q:'The text says Tom “rarely gave it food or water.” What does this tell us?',a:'He almost never gave the tree food or water.',w:['He gave the tree water every day.','He always fed the tree.','He gave water only at night.'],hint:'“Rarely” is an adverb of frequency. It is close to “never”.',why:'“Rarely” means almost never.'},
+{q:'What did Tom do at the end of the story?',a:'He started to care for the tree.',w:['He cut down the tree.','He moved to another country.','He sold all the apples.'],hint:'Read the last two sentences again.',why:'Tom started to care for the tree.'},
+{q:'Which word describes Tom at the beginning of the story?',a:'selfish',w:['kind','careful','shy'],hint:'He never thought about the tree’s needs.',why:'Tom realized that he had been selfish.'}
+]};
+var P_HEART={text:'Your heart is an organ about the size of your fist. It pumps blood through tubes called blood vessels. Blood carries oxygen from your lungs and nutrients from your food to every part of your body. Exercise, healthy food, water and enough sleep help to keep your heart strong.',
+qs:[
+{q:'How big is your heart?',a:'About the size of your fist',w:['About the size of a football','About the size of a coin','About the size of your head'],hint:'Look at the first sentence.',why:'The heart is about the size of your fist.'},
+{q:'What does the heart do?',a:'It pumps blood through the body.',w:['It helps us see.','It breaks down food.','It makes bones grow.'],hint:'Look at the second sentence.',why:'The heart pumps blood.'},
+{q:'What does blood carry around the body?',a:'oxygen and nutrients',w:['sunlight and wind','sand and water','muscles and bones'],hint:'Find the sentence that starts with “Blood carries”.',why:'Blood carries oxygen and nutrients.'},
+{q:'Which of these helps keep your heart strong?',a:'enough sleep',w:['sitting all day','eating only sweets','staying up late'],hint:'Read the last sentence.',why:'Exercise, healthy food, water and sleep keep the heart strong.'},
+{q:'Which word in the text means “tubes that carry blood”?',a:'blood vessels',w:['lungs','nutrients','muscles'],hint:'Look in the second sentence.',why:'Blood moves through blood vessels.'}
+]};
+var P_FROG={text:'One summer, the weather became very hot. The frogs got worried because the pond was dry. They decided to look for a new home to live in safely.',
+qs:[
+{q:'Where and when does the story happen?',a:'At a pond, in summer',w:['In a desert, in winter','At a farm, in spring','At the sea, at night'],hint:'Find the first sentence and the word “pond”.',why:'It happened one summer, at the pond.'},
+{q:'What does the word “worried” mean?',a:'feeling that something bad may happen',w:['feeling very happy','feeling sleepy','feeling hungry'],hint:'Why were the frogs sad? The pond was dry!',why:'Worried means afraid that something bad will happen.'},
+{q:'What did the frogs decide to do because the pond was dry?',a:'Look for a new home',w:['Stay at the pond','Dig a well','Sleep all summer'],hint:'Read the last sentence.',why:'They decided to look for a new home to live in safely.'},
+{q:'Why did the pond become dry?',a:'The weather was very hot.',w:['It rained too much.','The frogs drank it.','A flood came.'],hint:'Look at the weather in the first sentence.',why:'The summer weather became very hot.'}
+]};
+var P_WEATHER={text:'Extreme weather is very different from the usual weather we see every day. It can be much stronger and more dangerous. Examples of extreme weather include heavy storms, hot heat waves, strong sandstorms, big floods, and long droughts. These weather events can damage houses, roads, and farms. People and animals may suffer when extreme weather happens. That’s why it’s important to learn about these events and how to stay safe during them.',
+qs:[
+{q:'Extreme weather can ______ homes and farms.',a:'damage',w:['help','build','paint'],hint:'Find the sentence about houses, roads and farms.',why:'Extreme weather can damage houses, roads and farms.'},
+{q:'The word “droughts” means a long time without ______.',a:'rain',w:['food','light','sleep'],hint:'Think about the glossary: a drought is dry.',why:'A drought is a long time without rain.'},
+{q:'Which of these is an example of extreme weather?',a:'a big flood',w:['a light breeze','a sunny morning','a cloudy afternoon'],hint:'Look at the list of examples in the text.',why:'Big floods are extreme weather.'},
+{q:'Why is it important to learn about extreme weather?',a:'To stay safe during it',w:['To stop the sun','To plant trees','To cook food'],hint:'Read the last sentence.',why:'We learn how to stay safe during these events.'},
+{q:'What is the main idea of the text?',a:'Extreme weather is strong and can be dangerous.',w:['Weather is always the same.','Farms need more rain.','Frogs like hot weather.'],hint:'The main idea is in the first two sentences.',why:'The text explains what extreme weather is and why it matters.'}
+]};
+var P_HANA={text:'Hana lives in a small village near the Nile. On Fridays, she goes to the main square with her father. At 7 o’clock in the morning, the bakery opens and the smell of fresh bread fills the street. In summer, the village club holds football games for children. Hana’s cottage is next to a green field where cows eat grass. She loves her village because everyone helps each other.',
+qs:[
+{q:'Where does Hana go on Fridays?',a:'To the main square',w:['To the club','To the bakery','To the field'],hint:'Look for the word “Fridays”.',why:'On Fridays, Hana goes to the main square.'},
+{q:'When does the bakery open?',a:'At 7 o’clock in the morning',w:['At night','In winter','On Fridays'],hint:'Look for the clock time.',why:'The bakery opens at 7 o’clock in the morning.'},
+{q:'When does the village club hold football games?',a:'In summer',w:['On Fridays','At 7 o’clock','At night'],hint:'Find the sentence about the club.',why:'In summer, the club holds football games.'},
+{q:'Where is Hana’s cottage?',a:'Next to a green field',w:['Next to the bakery','Inside the club','In the main square'],hint:'Find the word “cottage”.',why:'Her cottage is next to a green field.'},
+{q:'Why does Hana love her village?',a:'Because everyone helps each other.',w:['Because it is very big.','Because it has a theme park.','Because it has no cows.'],hint:'Read the last sentence.',why:'She loves it because everyone helps each other.'}
+]};
+var P_MIN={text:'Mineral resources like gold, iron, and copper are found under the earth. People use these minerals to make things we need every day, such as buildings and cars. Some minerals, like diamonds, are shiny and used to make jewelry. Others, like copper, help electricity flow. These resources are very important, but they take a long time to form, so we must use them wisely. Recycling and preserving nature help protect our mineral resources for the future!',
+qs:[
+{q:'What does the text mainly talk about?',a:'mineral resources',w:['weather','farm animals','sports'],hint:'Look at the first sentence.',why:'The text is about mineral resources.'},
+{q:'Which mineral helps electricity flow?',a:'copper',w:['diamonds','gold','sand'],hint:'Find the word “electricity”.',why:'Copper helps electricity flow.'},
+{q:'Why must we use mineral resources wisely?',a:'They take a long time to form.',w:['They are cheap.','They are found in the sky.','They are not useful.'],hint:'Find the sentence with the word “wisely”.',why:'Minerals take a long time to form.'},
+{q:'Which mineral is used to make shiny jewelry?',a:'diamonds',w:['iron','copper','coal'],hint:'Find the word “shiny”.',why:'Diamonds are shiny and used to make jewelry.'},
+{q:'How can we protect mineral resources?',a:'By recycling and preserving nature',w:['By using more of them','By throwing them away','By digging faster'],hint:'Read the last sentence.',why:'Recycling and preserving nature protect minerals.'}
+]};
+var P_BILLIE1={text:'Billie Wind was a young Native American girl who lived in Florida. She loved science and dreamed of becoming a scientist when she grew up. But her family believed that the Earth could “talk” and share wisdom with those who listened to it. Billie did not believe this. One day, she told the elders of her tribe. The elders were disappointed. They told Billie to go into the Everglades National Park alone and listen to the Earth.',
+qs:[
+{q:'What did Billie dream of becoming?',a:'A scientist',w:['A teacher','A doctor','A farmer'],hint:'Read the first part of the story.',why:'She dreamed of becoming a scientist.'},
+{q:'What did Billie’s family believe?',a:'The Earth could talk and share wisdom.',w:['The Earth was flat.','Science was boring.','Alligators were friends.'],hint:'Look for the word “believed”.',why:'Her family believed that the Earth could “talk”.'},
+{q:'Why were the elders disappointed?',a:'Billie did not believe the Earth could talk.',w:['Billie was late.','Billie lost her canoe.','Billie was too young.'],hint:'What did Billie tell the elders?',why:'Billie told them she did not believe it.'},
+{q:'Where did the elders tell Billie to go?',a:'Into the Everglades National Park',w:['To the city','To the sea','To the desert'],hint:'Look at the last sentence.',why:'They told her to go into the Everglades.'}
+]};
+var P_BILLIE2={text:'At first, Billie struggled to survive in the Everglades. She had no shelter, no food, and no one to help her. At night, she heard alligators splashing in the water and owls hooting in the trees. But slowly, she started to pay attention to the world around her. She watched the animals closely. The alligators waited patiently for their food. The turtles hid in their shells when danger was near. After many days in the wild, Billie was no longer afraid. The Earth did talk, not with words, but through the sounds of the wind, the movements of animals, and the changes in the land.',
+qs:[
+{q:'Why did Billie struggle at first?',a:'She had no shelter and no food.',w:['She had too much food.','She was with her family.','She did not have a canoe.'],hint:'Read the first two sentences.',why:'She had no shelter, no food, and no one to help her.'},
+{q:'What did Billie hear at night?',a:'Alligators splashing and owls hooting',w:['Cars and trains','Music and singing','Thunder and rain'],hint:'Find the sentence that starts with “At night”.',why:'She heard alligators splashing and owls hooting.'},
+{q:'How did Billie learn to survive?',a:'By watching the animals closely',w:['By asking the elders','By reading a book','By sleeping all day'],hint:'What did she do closely?',why:'She watched how the animals survived.'},
+{q:'How does the Earth “talk”?',a:'Through the wind, the animals and the land',w:['With words','With a radio','With a phone'],hint:'Read the last sentence.',why:'The Earth talks through the sounds of the wind, the movements of animals and the changes in the land.'},
+{q:'What did the turtles do when danger was near?',a:'They hid in their shells.',w:['They swam away.','They splashed the water.','They hooted.'],hint:'Find the word “turtles”.',why:'The turtles hid in their shells.'},
+{q:'What is the moral of the story?',a:'We should listen to nature and take care of it.',w:['We should never go outside.','Science is not important.','Alligators are dangerous.'],hint:'What did Billie learn at the end?',why:'Everything in nature is connected, so we must listen to it and take care of it.'}
+]};
+
+// ---------- Unit 1 extras ----------
+var FREQ=[['always','7 days out of 7'],['usually','6 days out of 7'],['sometimes','3 days out of 7'],['rarely','1 day out of 7'],['never','0 days out of 7']];
+var HABITS=[['Ahmed','eats koshari','eat koshari'],['Hala','drinks tea','drink tea'],['My uncle','visits the bakery','visit the bakery'],['Mona','plays tennis','play tennis'],['The teacher','walks to school','walk to school'],['Our cat','sleeps in the sun','sleep in the sun'],['My sister','reads a story','read a story']];
+function freqScale(){
+  var f=one(FREQ),h=one(HABITS),parts=h[1].split(' '),verb=parts[0],rest=parts.slice(1).join(' ');
+  var w=FREQ.filter(function(x){return x[0]!==f[0]}).map(function(x){return x[0]});
+  return MC('Choose the best adverb of frequency.','<span>'+h[0]+' '+blank('___')+' '+verb+' '+rest+'.</span><br><small style="font-size:.55em;font-weight:600">('+f[1]+')</small>',f[0],w,
+    'Count the days: 7 = every day, 0 = not once. Pick the adverb that matches the number.',
+    '<b>'+f[0]+'</b> matches “'+f[1]+'”.',{bigCls:'sent',full:h[0]+' '+f[0]+' '+verb+' '+rest+'.'});
+}
+function advPosition(){
+  var h=one(HABITS),adv=one(['always','never']),bev=Math.random()<.4,pre=bev?[one(['Hana','My father','Our teacher']),' is ',one(['late','happy','at home','busy'])]:null,s;
+  if(bev){
+    s=pre[0]+' is '+adv+' '+pre[2]+'.';
+    return MC('Which sentence has the adverb in the correct place?','',s,[pre[0]+' '+adv+' is '+pre[2]+'.',cap(adv)+' '+pre[0].toLowerCase()+' is '+pre[2]+'.',pre[0]+' is '+pre[2]+' '+adv+'.'],
+      'With the verb “to be” (am, is, are), the adverb comes AFTER it.','After “is” comes the adverb: <b>'+s+'</b>',{noBig:1,wide:1});
+  }
+  var v=h[1].split(' '),verb=v[0],rest=v.slice(1).join(' ');
+  s=h[0]+' '+adv+' '+verb+' '+rest+'.';
+  return MC('Which sentence has the adverb in the correct place?','',s,[h[0]+' '+verb+' '+rest+' '+adv+'.',h[0]+' '+verb+' '+adv+' '+rest+'.',cap(adv)+' '+h[0].toLowerCase()+' '+verb+' '+rest+'.'],
+    'With other verbs, the adverb of frequency goes BEFORE the main verb.','The adverb comes before the main verb: <b>'+s+'</b>',{noBig:1,wide:1});
+}
+function neverRewrite(){
+  var subs=['Sara','My brother','Hala','Ahmed','The teacher','Our cat'],vs=[['eat','fish'],['watch','TV at night'],['drink','soda'],['visit','the club'],['play','tennis'],['read','comics']],s=one(subs),v=one(vs);
+  var right=s+' never '+third(v[0])+' '+v[1]+'.';
+  return MC('Which sentence means the same as: “'+s+' doesn’t '+v[0]+' '+v[1]+'.”?','',right,
+    [s+' always '+third(v[0])+' '+v[1]+'.',s+' never '+v[0]+' '+v[1]+'.',s+' sometimes '+third(v[0])+' '+v[1]+'.'],
+    'Which adverb means “not ever”? Remember the verb after he/she/it.','“Never” means not ever, and the verb takes -s/-es: <b>'+right+'</b>',{noBig:1,wide:1});
+}
+var RECIPES=[
+['koshari',['Wash the lentils and rice.','Cook the rice and lentils.','Add the fried onions and sauce.']],
+['a sandwich',['Cut the bread.','Put cheese on the bread.','Close the sandwich and eat it.']],
+['basbousa',['Mix the semolina and sugar.','Bake the mixture in the oven.','Pour sweet syrup on top.']],
+['a fruit salad',['Wash the fruit.','Cut the fruit into small pieces.','Mix the fruit in a bowl and serve.']]
+];
+function seqWord(){
+  var r=one(RECIPES),first=Math.random()<.5,step=first?r[1][0]:r[1][2],ans=first?'First':'Finally';
+  var w=['Next','Then',first?'Finally':'First'];
+  return MC('Making '+r[0]+': which sequence word fits the '+(first?'very first':'very last')+' step?',blank('___ , '+step.charAt(0).toLowerCase()+step.slice(1).replace('.','')+'.'),ans,w,
+    'Sequence words tell the order of the steps. Is it the beginning or the end of the recipe?',
+    'The '+(first?'first':'last')+' step starts with <b>'+ans+'</b>.',{bigCls:'sent'});
+}
+var CLUSTER=[
+['plant','🌱','pl','ant',['tr','dr','cr']],['truck','🚚','tr','uck',['dr','cr','bl']],['tree','🌳','tr','ee',['pl','dr','bl']],
+['drink','🥤','dr','ink',['tr','cr','gr']],['drum','🥁','dr','um',['tr','cr','bl']],['dress','👗','dr','ess',['bl','pl','gr']],
+['black','⚫','bl','ack',['pl','dr','gr']],['blue','🔵','bl','ue',['pl','dr','cr']],['crab','🦀','cr','ab',['pl','tr','wr']],['crops','🌾','cr','ops',['tr','bl','gl']]
+];
+function cluster(){
+  var c=one(CLUSTER);
+  return MC('Which letters complete the word?','<span class="emo">'+c[1]+'</span>'+'__'+c[3],c[2],c[4],
+    'Say the word slowly. The two letters at the start make two sounds that blend together.','The word is <b>'+c[0]+'</b>.',{say:c[0],sayLabel:'🔊 Hear it',full:c[0],three:1});
+}
+
+// ---------- Unit 2 extras ----------
+var NOUNS_A=[['apple','an'],['egg','an'],['orange','an'],['organ','an'],['onion','an'],['umbrella','an'],['hour','an'],['heart','a'],['lung','a'],['muscle','a'],['banana','a'],['carrot','a'],['doctor','a'],['uniform','a'],['university','a'],['fist','a'],['vessel','a']];
+function article(){
+  var n=one(NOUNS_A),w=['a','an'];
+  return MC('Choose a or an.','<span class="sentbox">'+blank('___')+' '+n[0]+'</span>',n[1],w,
+    'Use “an” before a VOWEL SOUND (a, e, i, o, u sounds) and “a” before a consonant sound. Say the word aloud!',
+    'We say <b>'+n[1]+' '+n[0]+'</b>.',{bigCls:'sent',three:0,full:n[1]+' '+n[0]});
+}
+var SOMEANY=[
+['some','There are ___ vegetables on the table.','Use “some” in positive sentences.'],
+['any','I don’t have ___ brothers.','Use “any” in negative sentences (not).'],
+['any','Do you have ___ apples?','Use “any” in questions.'],
+['some','I’d like ___ water, please.','Use “some” when you offer or ask for something politely.'],
+['some','Ali eats ___ fruit every morning.','Use “some” in positive sentences.'],
+['any','There aren’t ___ lemons in the basket.','Use “any” in negative sentences (not).'],
+['any','Is there ___ milk in the fridge?','Use “any” in questions.'],
+['some','Would you like ___ tea?','Use “some” in offers.'],
+['some','Hala bought ___ bananas at the supermarket.','Use “some” in positive sentences.'],
+['any','We didn’t eat ___ sweets yesterday.','Use “any” in negative sentences (not).']
+];
+function someAny(){
+  var e=one(SOMEANY);
+  return MC('Choose some or any.',blank(e[1]),e[0],[e[0]==='some'?'any':'some'],
+    'Is the sentence positive, negative, a question, or an offer?',e[2]+' → <b>'+e[0]+'</b>.',{bigCls:'sent',full:fill(e[1],e[0])});
+}
+var ONE=['arm','jump','meet','bread','leaf','feed','pot','flag','tree','fish','hat','run','blood','lung','fist','heart','fruit'];
+var MANY=['basket','pencil','apple','finger','banana','rabbit','mother','elephant','lesson','eraser','happy','jacket','hungry','yellow','sofa','healthy','muscle','body','exercise','oxygen','vessel'];
+var SYL={basket:2,pencil:2,apple:2,finger:2,banana:3,rabbit:2,mother:2,elephant:3,lesson:2,eraser:3,happy:2,jacket:2,hungry:2,yellow:2,sofa:2,healthy:2,muscle:2,body:2,exercise:3,oxygen:3,vessel:2,doctor:2,vegetable:3,exercise:3,potato:3,tomato:3,energy:3,breakfast:2,sleeping:2,heartbeat:2};
+function oneSyl(){
+  var a=one(ONE),w=shuffle(MANY).slice(0,3);
+  return MC('Which word has only ONE syllable?','',a,w,
+    'A syllable has one vowel SOUND. Clap each part of the word: one clap = one syllable.','<b>'+a+'</b> has one vowel sound, so one clap.',{noBig:1,say:a,sayLabel:'🔊 Hear a word'});
+}
+function sylCount(){
+  var ks=Object.keys(SYL),w=one(ks),n=SYL[w];
+  return MC('How many syllables are in this word?','<span>'+w+'</span>',String(n),['1','2','3','4'].filter(function(x){return +x!==n}),
+    'Clap it out! One clap for each vowel sound.','<b>'+w+'</b> has '+n+' syllable'+(n>1?'s':'')+'.',{say:w,sayLabel:'🔊 Hear it',three:0});
+}
+var USED=[
+['Adam ___ watch TV all day, but now he plays football.','used to',['use to','uses to','is used to'],'used to'],
+['We ___ fry our food, but now we bake it.','used to',['use to','uses to','are used to'],'used to'],
+['I ___ eat chips every day, but now I eat fruit.','used to',['use to','am used to','uses to'],'used to'],
+['Before, Mona ___ late on weekends. Now she wakes up early.','slept',['sleeps','sleeping','sleep'],''],
+['Now, Omar ___ water instead of soda.','drinks',['drank','drinking','drink'],''],
+['In the past, we ___ dinner late. Now we eat early.','ate',['eat','eating','eaten'],'']
+];
+function usedTo(){
+  var e=one(USED);
+  return MC('Complete the sentence about habits (then and now).',blank(e[0]),e[1],e[2],
+    'Look at the time words: “before”, “in the past”, “now”. Which tense do they need?',
+    'The correct answer is <b>'+e[1]+'</b>.',{bigCls:'sent',full:fill(e[0],e[1])});
+}
+
+// ---------- Unit 3 extras ----------
+var IRR=[['go','went','to the market'],['have','had','a big breakfast'],['eat','ate','koshari for lunch'],['see','saw','a rainbow'],['run','ran','to the bus stop'],['come','came','home early'],['drink','drank','a glass of milk'],['take','took','a photo of the storm'],['make','made','a cake'],['swim','swam','in the pool'],['write','wrote','a short story'],['buy','bought','some bread'],['sleep','slept','for ten hours'],['know','knew','the answer']];
+var REG=[['enjoy','enjoyed','the party'],['celebrate','celebrated','his birthday'],['play','played','football at the club'],['help','helped','her mother'],['visit','visited','his grandparents'],['stop','stopped','at the red light'],['study','studied','for the English test'],['carry','carried','the heavy bags'],['watch','watched','a film'],['walk','walked','along the river']];
+var VERBS=IRR.concat(REG);
+var TIMES=['Yesterday','Last week','Two days ago','Last summer','Last night','Last year'];
+var SUBJ=['I','Sara','My brother','We','The children','Omar','They','Hala','Our teacher'];
+function pastPos(){
+  var v=one(VERBS),irr=IRR.indexOf(v)>=0,s=one(SUBJ),t=one(TIMES),
+  w=irr?[v[0],v[0]+'ed',v[0]+'ing']:[v[0],third(v[0]),v[0]+'ing'];
+  return MC('Choose the correct past simple form.',blank(t+', '+s+' ___ '+v[2]+'.'),v[1],w,
+    t+' = the past. Use the past form of the verb ('+(irr?'this verb is irregular':'regular verbs end in -ed')+').','The past of “'+v[0]+'” is <b>'+v[1]+'</b>.',{bigCls:'sent',full:t+', '+s+' '+v[1]+' '+v[2]+'.'});
+}
+function pastNeg(){
+  var v=one(VERBS),s=one(SUBJ),t=one(['yesterday','last week','last night','two days ago']);
+  return MC('Complete the negative sentence.',blank(s+' didn’t ___ '+v[2]+' '+t+'.'),v[0],[v[1],third(v[0]),v[0]+'ing'],
+    'After “didn’t” we use the BASE form (the verb without -ed or -s).','After “didn’t”, the verb stays in its base form: <b>'+v[0]+'</b>.',{bigCls:'sent',full:s+' didn’t '+v[0]+' '+v[2]+' '+t+'.'});
+}
+function pastQ(){
+  var v=one(VERBS),s=one(['you','she','he','they','Omar','Sara','the children']),pl=/^(you|they|the children)$/.test(s),doW=pl?'Do':'Does';
+  var right='Did '+s+' '+v[0]+' '+v[2]+'?';
+  return MC('Which question about the past is correct?','',right,['Did '+s+' '+v[1]+' '+v[2]+'?',doW+' '+s+' '+v[0]+' '+v[2]+'?',cap(s)+' did '+v[0]+' '+v[2]+'?'],
+    'Past questions: Did + subject + BASE verb.','The pattern is <b>Did + subject + base verb</b>.',{noBig:1,wide:1});
+}
+var WH=[['Where','the frogs','go','to find a new home'],['What','Hala','do','last night'],['Why','you','stay','at home yesterday'],['When','Mariam','have','her party'],['Where','the children','play','last weekend'],['What','the storm','do','to the farm']];
+function whQ(){
+  var e=one(WH),w=['do','does','was'];
+  return MC('Choose the correct word to make a past question.',blank(e[0]+' ___ '+e[1]+' '+e[2]+'?'),'did',w,
+    'The question is about the past, so use the past form of “do”.','Wh-word + <b>did</b> + subject + base verb.',{bigCls:'sent',full:e[0]+' did '+e[1]+' '+e[2]+'?'});
+}
+var WW=[['Yesterday, the weather ___ very hot.','was'],['The frogs ___ worried about the pond.','were'],['I ___ at the club last Friday.','was'],['___ you at school last week?','Were'],['There ___ a big storm last night.','was'],['My parents ___ at home yesterday.','were'],['___ Sara in the supermarket two days ago?','Was'],['The roads ___ full of water after the flood.','were']];
+function wasWere(){
+  var e=one(WW),a=e[1],low=a.toLowerCase(),isCap=a!==low,o=low==='was'?'were':'was',pres=low==='was'?'is':'are';
+  var w=[isCap?cap(o):o,isCap?cap(pres):pres];
+  return MC('Choose was or were.',blank(e[0]),a,w,
+    'Use “was” with I/he/she/it/singular nouns and “were” with you/we/they/plural nouns. The sentence is in the past.',
+    '<b>'+a+'</b> is the past form for this subject.',{bigCls:'sent',full:fill(e[0],a)});
+}
+var DIG=[['leaped','ea'],['flood','oo'],['boat','oa'],['peas','ea'],['green','ee'],['books','oo'],['feet','ee'],['rain','ai'],['goat','oa'],['stream','ea'],['road','oa'],['week','ee']];
+function digraph(){
+  var d=one(DIG),w=d[0],bi=[];
+  for(var i=0;i<w.length-1;i++){var b=w.substr(i,2);if(b!==d[1]&&!/[aeiou]{2}/.test(b)&&bi.indexOf(b)<0)bi.push(b)}
+  return MC('Which two letters are the vowel digraph in this word?','<span>'+w+'</span>',d[1],bi,
+    'A vowel digraph is TWO vowels together that make ONE sound.','In “'+w+'”, <b>'+d[1]+'</b> make one sound together.',{say:w,sayLabel:'🔊 Hear it'});
+}
+
+// ---------- Unit 4 extras ----------
+var PREP=[
+['at','The bakery opens ___ 6 o’clock.','6 o’clock'],['at','The supermarket closes ___ midnight.','midnight'],['at','We have lunch at the restaurant ___ noon.','noon'],['at','The coffee shop is busy ___ lunchtime.','lunchtime'],
+['on','The community center is closed ___ Friday.','Friday'],['on','We visit our cousins ___ Saturday morning.','Saturday morning'],['on','Dad bought me a cake ___ my birthday.','my birthday'],['on','The club had a big match ___ 5 May.','5 May'],
+['in','The fields are green ___ spring.','spring'],['in','Our village was built ___ 1950.','1950'],['in','I go to the bakery ___ the morning.','the morning'],['in','The cottage is very cold ___ winter.','winter'],['in','We watch TV ___ the evening.','the evening'],['in','The new community center opened ___ 2024.','2024']
+];
+function prepFill(){
+  var e=one(PREP);
+  return MC('Choose in, on or at.',blank(e[1]),e[0],['in','on','at'].filter(function(x){return x!==e[0]}),
+    'AT = clock times · ON = days and dates · IN = months, seasons, years and parts of the day (morning, evening).',
+    'We say “'+e[0]+' '+e[2]+'”.',{bigCls:'sent',three:1,full:fill(e[1],e[0])});
+}
+function prepPhrase(){
+  var e=one(PREP),right=e[0]+' '+e[2];
+  return MC('Which time phrase is correct?','',right,['in','on','at'].filter(function(x){return x!==e[0]}).map(function(p){return p+' '+e[2]}),
+    'AT = clock times · ON = days and dates · IN = months, seasons, years and parts of the day.','<b>'+right+'</b> is correct.',{noBig:1,three:1});
+}
+var TRI=[['bri___','dge','bridge','You can cross a river on it.'],['ma___','tch','match','A football game.'],['r___t','igh','right','The opposite of “left”.'],['fl___t','igh','flight','A trip on a plane.'],['fri___','dge','fridge','You keep milk cold inside it.'],['wa___','tch','watch','You wear it on your wrist.'],['n___t','igh','night','It is dark then.'],['l___t','igh','light','You turn it on in a dark room.'],['ba___','dge','badge','A small sign pinned on your shirt.'],['ca___','tch','catch','What you do with a ball that is thrown to you.'],['swi___','tch','switch','You press it to turn on a light.'],['kit___en','tch','kitchen','You cook in this room.']];
+function trigraph(){
+  var e=one(TRI);
+  return MC('Fill in the missing trigraph.','<span>'+e[0]+'</span><br><small style="font-size:.5em;font-weight:600">'+e[3]+'</small>',e[1],['igh','dge','tch'].filter(function(x){return x!==e[1]}),
+    'A trigraph is THREE letters with ONE sound: igh = “i”, dge = “j”, tch = “ch”. Read the clue and say the word.','The word is <b>'+e[2]+'</b>.',{say:e[2],sayLabel:'🔊 Hear it',three:1});
+}
+var TRIW=['bridge','match','right','flight','fridge','watch','night','light','badge','catch','switch','kitchen','bright'];
+var NOTRI=['chair','fair','near','pure','jump','happy','road','green','paper','frog','table','market'];
+function trigraphWord(){
+  var t=one(['igh','dge','tch']),good=TRIW.filter(function(w){return w.indexOf(t)>=0}),a=one(good);
+  return MC('Which word has the trigraph “'+t+'”?','',a,shuffle(NOTRI).slice(0,3),
+    'Look for three letters together: igh, dge or tch.','<b>'+a+'</b> has the trigraph “'+t+'”.',{noBig:1,say:a,sayLabel:'🔊 Hear a word'});
+}
+var MULT=[
+function(g,e){return['A farmer has '+g+' baskets. Each basket holds '+e+' oranges. How many oranges are there in total?',g,e]},
+function(g,e){return['A bakery sells '+g+' trays of cakes. Each tray has '+e+' cakes. How many cakes are there in total?',g,e]},
+function(g,e){return['A school has '+g+' classes. Each class has '+e+' students. How many students are there in total?',g,e]},
+function(g,e){return['A supermarket has '+g+' shelves. Each shelf holds '+e+' boxes of juice. How many boxes are there in total?',g,e]},
+function(g,e){return['A theme park has '+g+' trains. Each train has '+e+' seats. How many seats are there in total?',g,e]}
+];
+function multWord(){
+  var g=R(2,9),e=R(11,48),p=one(MULT)(g,e),ans=g*e;
+  var w=[ans+10,ans-10,g+e,(g-1)*e,g*(e+1),ans+e].filter(function(x){return x>0&&x!==ans}).map(String);
+  return MC(p[0],'',String(ans),w,
+    '“Each” means every group has the same number, and “in total” asks for everything. Multiply the number of groups by the number in each group.',
+    g+' × '+e+' = <b>'+ans+'</b>.',{noBig:1,three:0});
+}
+
+// ---------- Unit 5 extras ----------
+var COMP=[
+['tall','taller','A giraffe is ___ than a horse.','s'],['cheap','cheaper','A pencil is ___ than a laptop.','s'],['fast','faster','A car is ___ than a bicycle.','s'],['strong','stronger','Iron is ___ than wood.','s'],['cold','colder','Winter is ___ than summer.','s'],['small','smaller','A pond is ___ than a lake.','s'],
+['happy','happier','Amira is ___ than Mohamed.','y'],['heavy','heavier','A truck is ___ than a car.','y'],['easy','easier','This test is ___ than the last one.','y'],['busy','busier','The market is ___ than the park.','y'],
+['valuable','more valuable','Diamond is ___ than gold.','l'],['expensive','more expensive','A car is ___ than a bicycle.','l'],['important','more important','Water is ___ than sweets.','l'],['dangerous','more dangerous','A lion is ___ than a rabbit.','l'],['beautiful','more beautiful','The new park is ___ than the old one.','l'],['interesting','more interesting','This book is ___ than that one.','l'],
+['good','better','This tablet is ___ than my old one.','g'],['bad','worse','The weather today is ___ than yesterday.','b'],['many','more','There are ___ cars in Cairo than in my village.','m'],['little','less','There is ___ water in the pond than in the lake.','t']
+];
+var IRRW={g:['gooder','more good','best'],b:['badder','more bad','worst'],m:['manyer','most','many'],t:['littler','least','more little']};
+function comp(){
+  var e=one(COMP),t=e[3],w;
+  if(t==='s')w=['more '+e[0],e[0]+'est',e[0]];
+  else if(t==='y')w=[e[0]+'er','more '+e[0],e[0]];
+  else if(t==='l')w=[e[0]+'er','most '+e[0],e[0]];
+  else w=IRRW[t];
+  var hint=t==='s'?'Short adjectives: add -er + than.':t==='y'?'Adjectives ending in -y: change the y to i and add -er.':t==='l'?'Long adjectives use “more” or “less” before them.':'This adjective has an irregular comparative form. You must remember it.';
+  return MC('Choose the correct comparative form of “'+e[0]+'”.',blank(e[2]),e[1],w,hint,'The comparative of “'+e[0]+'” is <b>'+e[1]+'</b>.',{bigCls:'sent',full:fill(e[2],e[1])});
+}
+var COMPS=[['Ali','Omar','tall','taller'],['Winter','summer','cold','colder'],['A cheetah','a horse','fast','faster'],['Gold','diamond','cheap','cheaper'],['My brother','my sister','young','younger'],['A rock','a feather','heavy','heavier'],['Cairo','my village','big','bigger']];
+function compSent(){
+  var e=one(COMPS),right=e[0]+' is '+e[3]+' than '+e[1]+'.';
+  return MC('Which sentence is correct?','',right,[e[0]+' is more '+e[2]+' than '+e[1]+'.',e[0]+' is '+e[3]+' then '+e[1]+'.',e[0]+' is '+e[2]+' than '+e[1]+'.'],
+    'Comparing two things: adjective + -er + THAN (not “then”).','<b>'+right+'</b>',{noBig:1,wide:1});
+}
+var PFX=[['like','dis','dislike'],['agree','dis','disagree'],['appear','dis','disappear'],['honest','dis','dishonest'],['connect','dis','disconnect'],['spell','mis','misspell'],['understand','mis','misunderstand'],['behave','mis','misbehave'],['lead','mis','mislead'],['cycle','bi','bicycle'],['lingual','bi','bilingual']];
+function prefix(){
+  var e=one(PFX);
+  return MC('Which prefix makes a real word with “'+e[0]+'”?','<span>'+blank('___')+e[0]+'</span>',e[1]+'-',['dis-','mis-','bi-'].filter(function(x){return x!==e[1]+'-'}),
+    'dis- = not/opposite · mis- = wrong/badly · bi- = two.','<b>'+e[2]+'</b> is a real word.',{three:1});
+}
+function prefixMeaning(){
+  var m=[['dis-','not / the opposite'],['mis-','wrong / badly'],['bi-','two']],e=one(m);
+  var sample={'dis-':'dislike','mis-':'mistake','bi-':'bicycle'}[e[0]];
+  return MC('What does the prefix “'+e[0]+'” mean? (Example: '+sample+')','',e[1],m.filter(function(x){return x!==e}).map(function(x){return x[1]}).concat(['again']),
+    'Think of the example word: a bicycle has TWO wheels; to dislike is NOT to like; a mistake is a WRONG choice.','The prefix <b>'+e[0]+'</b> means “'+e[1]+'”.',{noBig:1,three:0});
+}
+var NAT=['sunlight','water','soil','wind','trees','minerals','cotton','coal','oil','gold'],MADE=['a plastic bottle','a television','a car','a toy robot','a mobile phone','a bicycle','a pencil case'];
+function natRes(){
+  var a=one(NAT);
+  return MC('Which one is a natural resource?','',a,shuffle(MADE).slice(0,3),
+    'A natural resource comes from nature. It is not made in a factory.','<b>'+a+'</b> comes from nature.',{noBig:1,say:a,sayLabel:'🔊 Hear a word'});
+}
+var USES=[['cotton','making cloth and clothes'],['electricity','running machines and lights'],['soil','growing plants and crops'],['wind','moving windmills and sailboats'],['minerals','making jewelry, cars and buildings'],['fossil fuel','making fuel and power'],['sunlight','giving us light and heat']];
+function uses(){
+  var e=one(USES);
+  return MC('What is “'+e[0]+'” used for?','',e[1],USES.filter(function(x){return x!==e}).map(function(x){return x[1]}),
+    'Think about the glossary and the reading texts of the unit.','<b>'+e[0]+'</b> is used for '+e[1]+'.',{noBig:1,wide:1});
+}
+
+// ---------- Unit 6 extras ----------
+var EVENTS=['Billie told the elders that she did not believe the Earth could talk.','Billie went into the Everglades to listen to the Earth.','Billie felt afraid when she was alone in the swamp.','Billie started to pay attention to the world around her.','Billie learned how to survive by watching the animals.','Billie realized that the Earth talks through nature.'];
+function events(){
+  var i=R(0,EVENTS.length-2);
+  return MC('Put the story in order. What happened RIGHT AFTER this event?','<span class="sentbox">'+EVENTS[i]+'</span>',EVENTS[i+1],EVENTS.filter(function(x,k){return k!==i&&k!==i+1}),
+    'Think about the story from the beginning: elders → Everglades → fear → attention → survival → understanding.','The next event was: <b>'+EVENTS[i+1]+'</b>',{bigCls:'sent',wide:1});
+}
+var ELEM=[
+['Who is the main character of “The Talking Earth”?','Billie Wind',['The owl','The alligator','The scientist from the park'],'The main character is the person the story is about.'],
+['Which group told Billie to go into the Everglades alone?','The elders',['Her friends','The scientists','Her classmates'],'Read what happened after Billie said she did not believe.'],
+['Where does the story take place?','In the Everglades in Florida',['In a big city','At a school in Egypt','At the North Pole'],'The setting is the place (and time) of the story.'],
+['In a story, the ______ is the lesson or message.','moral',['setting','character','title'],'It is what the story wants to teach us.'],
+['In a story, the ______ is the time and place where it happens.','setting',['moral','character','plot'],'Think: WHEN and WHERE.'],
+['In a story, the ______ are the people or animals in it.','characters',['setting','moral','pages'],'Think: WHO.'],
+['What is the best moral for “The Talking Earth”?','Listen to nature and take care of it.',['Never go outside alone.','Alligators are friendly.','Science is not true.'],'Everything in nature is connected.'],
+['Which word describes how Billie felt at the start in the swamp?','afraid',['proud','sleepy','silly'],'She heard strange sounds at night.']
+];
+function elements(){
+  var e=one(ELEM);
+  return MC(e[0],'',e[1],e[2],e[3],'The answer is <b>'+e[1]+'</b>.',{noBig:1,wide:e[1].length>14});
+}
+var BILL=[['tell','told','Billie ___ the elders that she did not believe.'],['go','went','She ___ into the Everglades alone.'],['hear','heard','At night she ___ alligators splashing.'],['feel','felt','She ___ afraid in the swamp.'],['see','saw','She ___ how the turtles hid in their shells.'],['find','found','She ___ a safe place to sleep.'],['think','thought','Billie ___ the stories had no real meaning.'],['learn','learned','She ___ how to listen to nature.'],['believe','believed','Her family ___ that the Earth could talk.']];
+function pastBillie(){
+  var e=one(BILL),irr=e[1]!==e[0]+'ed';
+  var w=irr?[e[0],e[0]+'ed',e[0]+'ing']:[e[0],third(e[0]),e[0]+'ing'];
+  return MC('Choose the correct past form of “'+e[0]+'”.',blank(e[2]),e[1],w,
+    'This story is in the past tense. '+(irr?'This verb is irregular.':'Regular verbs add -ed.'),'The past of “'+e[0]+'” is <b>'+e[1]+'</b>.',{bigCls:'sent',full:fill(e[2],e[1])});
+}
+var CHAR=[['They believed that the Earth could talk and share wisdom.','Billie’s family',['Billie Wind','The owl']],['She learned how to catch fish, make a fire and find shelter.','Billie Wind',['The elders','Billie’s family']],['They told Billie to go into the Everglades National Park alone.','The elders',['Billie Wind','The alligator']]];
+function whoChar(){
+  var e=one(CHAR);
+  return MC('Who is it?','<span class="sentbox">'+e[0]+'</span>',e[1],e[2].concat(['The turtle']),
+    'Find the sentence in the story. Who did it?','It is <b>'+e[1]+'</b>.',{bigCls:'sent'});
+}
+
+// ---------- units ----------
+var UNITS=[
+{title:'Food, Nature & Culture',sym:'🐊',tag:'Unit 1',color:'#E8590C',desc:'Nile life · koshari · adverbs of frequency',
+ gens:vocabGens(V1).concat([freqScale,advPosition,neverRewrite,seqWord,cluster,function(){return readQ(P_TREE)}])},
+{title:'My Healthy Body',sym:'💪',tag:'Unit 2',color:'#E03131',desc:'Heart & lungs · a/an · some/any',
+ gens:vocabGens(V2).concat([article,someAny,oneSyl,sylCount,usedTo,function(){return readQ(P_HEART)}])},
+{title:'When Nature Changes',sym:'⛈️',tag:'Unit 3',color:'#1971C2',desc:'Extreme weather · the past simple',
+ gens:vocabGens(V3).concat([pastPos,pastNeg,pastQ,whQ,wasWere,digraph,function(){return readQ(P_FROG)},function(){return readQ(P_WEATHER)}])},
+{title:'My Community',sym:'🏘️',tag:'Unit 4',color:'#2F9E44',desc:'Places · in/on/at · multiplying',
+ gens:vocabGens(V4).concat([prepFill,prepPhrase,trigraph,trigraphWord,multWord,function(){return readQ(P_HANA)}])},
+{title:'Our World, Our Resources',sym:'⛏️',tag:'Unit 5',color:'#9C36B5',desc:'Resources · comparatives · prefixes',
+ gens:vocabGens(V5).concat([comp,compSent,prefix,prefixMeaning,natRes,uses,function(){return readQ(P_MIN)}])},
+{title:'The Talking Earth',sym:'🌍',tag:'Unit 6',color:'#0C8599',desc:'Billie Wind · story elements · past tense',
+ gens:vocabGens(V6).concat([events,elements,pastBillie,whoChar,function(){return readQ(P_BILLIE1)},function(){return readQ(P_BILLIE2)}])},
+{title:'Big Review',sym:'🏆',tag:'All units',color:'#343A40',desc:'Questions from every unit mixed together',gens:null}
+];
+var PER_ROUND=10;
+
+// ---------- speech ----------
+var TTS={voice:null,warned:false,last:null};
+function pickVoice(){var s=window.speechSynthesis;if(!s)return;var vs=s.getVoices()||[],en=vs.filter(function(v){return /^en([-_]|$)/i.test(v.lang)});
+  TTS.voice=en.filter(function(v){return /en[-_]US/i.test(v.lang)&&v.localService})[0]||en.filter(function(v){return /en[-_]US/i.test(v.lang)})[0]||en.filter(function(v){return /en[-_]GB/i.test(v.lang)})[0]||en[0]||null}
+if(window.speechSynthesis){pickVoice();window.speechSynthesis.onvoiceschanged=pickVoice}
+function soundHelp(){if(TTS.warned)return;TTS.warned=true;var d=document.createElement('div');d.className='toast';
+  d.innerHTML='<b>No sound?</b> Turn up the media volume. On Android open Settings → Text-to-speech and choose <b>Speech Services by Google</b> with English installed. <button>OK</button>';
+  d.querySelector('button').onclick=function(){d.remove()};document.body.appendChild(d)}
+function speak(t){try{var s=window.speechSynthesis;if(!t)return;if(!s){soundHelp();return}if(!TTS.voice)pickVoice();
+  var u=new SpeechSynthesisUtterance(t);u.lang=TTS.voice?TTS.voice.lang:'en-US';if(TTS.voice)u.voice=TTS.voice;u.rate=.85;u.pitch=1.05;
+  u.onerror=function(e){if(e&&e.error!=='interrupted'&&e.error!=='canceled')soundHelp()};TTS.last=u;
+  if(s.speaking||s.pending){s.cancel();setTimeout(function(){s.resume();s.speak(u)},120)}else{s.resume();s.speak(u)}}catch(e){soundHelp()}}
+
+// ---------- sounds ----------
+var AC=null;
+function tone(freqs,dur){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;freqs.forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*dur);g.gain.exponentialRampToValueAtTime(.18,t+i*dur+.02);g.gain.exponentialRampToValueAtTime(.0001,t+(i+1)*dur);o.connect(g);g.connect(AC.destination);o.start(t+i*dur);o.stop(t+(i+1)*dur+.05)})}catch(e){}}
+function good(){tone([660,880],.12)}function bad(){tone([220],.22)}
+
+// ---------- game ----------
+var st={screen:'start',unit:null,qs:[],i:0,tries:0,solved:false,score:0};
+function allGens(){var g=[];UNITS.forEach(function(x){if(x.gens)g=g.concat(x.gens.map(function(f){return{f:f,u:x}}))});return g}
+function makeRound(u){
+  var items=u.gens?u.gens.map(function(f){return{f:f,u:u}}):allGens(),order=[],qs=[];
+  while(order.length<PER_ROUND)order=order.concat(shuffle(items));
+  order.slice(0,PER_ROUND).forEach(function(it){
+    var q=null,n=0;while(!q&&n<20){try{q=it.f();if(!q||q.opts.length<2||q.opts.indexOf(q.a)<0)q=null}catch(e){q=null}n++}
+    if(q){q.unit=it.u;qs.push(q)}
+  });
+  return qs;
+}
+function begin(u){st={screen:'play',unit:u,qs:makeRound(u),i:0,tries:0,solved:false,score:0};render();window.scrollTo(0,0)}
+function pick(o,el){
+  var q=st.qs[st.i];if(st.solved)return;
+  if(o===q.a){st.solved=true;if(st.tries===0)st.score++;good();if(q.full)speak(q.full)}else{st.tries++;el.classList.add('wrong');el.disabled=true;bad()}
+  renderFeedback();
+}
+function next(){if(st.i+1>=st.qs.length){st.screen='end';render();return}st.i++;st.tries=0;st.solved=false;render();window.scrollTo(0,0)}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function render(){
+  var app=document.getElementById('app'),h='';
+  if(st.screen==='start'){
+    h+='<h1>Pick a unit and let’s play!</h1><p class="sub">New questions every round · '+PER_ROUND+' questions · from the Primary 5 First Term English book</p><div class="units">';
+    UNITS.forEach(function(u,i){h+='<button class="card" data-u="'+i+'"><div class="band" style="background:'+u.color+'"><span class="sym">'+u.sym+'</span><span class="t">'+u.tag+'</span></div><div class="cbody"><div class="ctitle">'+u.title+'</div><div class="cdesc">'+u.desc+'</div></div></button>'});
+    app.innerHTML=h+'</div>';
+    app.querySelectorAll('.card').forEach(function(b){b.onclick=function(){begin(UNITS[+b.dataset.u])}});
+    return;
+  }
+  if(st.screen==='end'){
+    var n=st.qs.length,s=st.score,ratio=s/n,stars=ratio>=.9?3:ratio>=.6?2:ratio>=.3?1:0;
+    h='<div class="end pop"><h1>'+(stars===3?'Amazing!':stars===2?'Great work!':stars===1?'Good try!':'Keep practicing!')+'</h1><div class="stars">'+'★★★'.slice(0,stars)+'<span style="color:#F3E3CC">'+'★★★'.slice(0,3-stars)+'</span></div><p class="sub" style="font-size:24px">You got <b>'+s+' of '+n+'</b> right on the first try.</p><div class="endbtns"><button class="go" id="again">Play again</button><button class="ghost" id="home">Choose a unit</button></div></div>';
+    app.innerHTML=h;document.getElementById('again').onclick=function(){begin(st.unit)};document.getElementById('home').onclick=function(){st.screen='start';render()};return;
+  }
+  var q=st.qs[st.i],u=q.unit||st.unit;
+  h+='<div class="top"><button class="pill" id="home">← Units</button><div class="dots">';
+  st.qs.forEach(function(_,k){h+='<span class="dot'+(k<st.i?' done':k===st.i?' cur':'')+'"></span>'});
+  h+='</div><div class="score">★ '+st.score+'</div></div>';
+  h+='<div class="qcard pop"><span class="tag" style="background:'+u.color+'">'+u.title+'</span><div class="qrow"><p class="qt">'+q.t+'</p>'+(q.say?'<button class="say" id="say">'+(q.sayLabel||'🔊')+'</button>':'')+'</div>';
+  if(!q.noBig&&q.big)h+='<div class="big '+(q.bigCls||'')+'">'+q.big+'</div>';
+  var wide=q.wide||q.opts.some(function(o){return o.length>24});
+  var cls=wide?' wide':(q.opts.length===3?' three':'');
+  h+='<div class="opts'+cls+'">';
+  q.opts.forEach(function(o){h+='<button class="opt" data-o="'+esc(o)+'">'+esc(o)+'</button>'});
+  h+='</div><div id="fb"></div></div>';
+  app.innerHTML=h;
+  document.getElementById('home').onclick=function(){st.screen='start';render()};
+  var sb=document.getElementById('say');if(sb)sb.onclick=function(){speak(q.say)};
+  app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){pick(b.dataset.o,b)}});
+}
+function renderFeedback(){
+  var q=st.qs[st.i],fb=document.getElementById('fb'),h='';
+  if(st.solved){
+    document.querySelectorAll('.opt').forEach(function(b){b.disabled=true;if(b.dataset.o===q.a)b.classList.add('right')});
+    h='<div class="feedback"><div class="msg ok">'+(st.tries===0?'Correct! ★':'Correct!')+'</div><button class="go" id="next">'+(st.i+1>=st.qs.length?'See score':'Next →')+'</button></div>';
+    if(q.why)h='<div class="hint">'+q.why+'</div>'+h;
+  }else{
+    h='<div class="feedback"><div class="msg no">Not quite. Try again!</div></div><div class="hint">💡 '+q.hint+'</div>';
+  }
+  fb.innerHTML=h;
+  var nb=document.getElementById('next');if(nb){nb.onclick=next;nb.focus()}
+}
+render();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0&&document.querySelector('link[rel=manifest]')){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')})}
+</script>
+</body>
+</html>
